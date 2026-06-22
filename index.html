@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Devocional Hijo Liberto</title>
+<style>
+  :root{
+    --green:#3c8c50;
+    --green-dark:#2e6b3c;
+    --green-bg:#e8f5ea;
+    --green-border:#b9ddc0;
+    --red:#e2574c;
+    --red-bg:#fbe4e1;
+    --red-border:#f3b8b6;
+    --cream:#f2e4c4;
+    --ink:#1c1c1c;
+    --muted:#6b6b6b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    background:#ffffff;
+    color:var(--ink);
+  }
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:36px 22px 60px;
+  }
+  .screen{display:none;}
+  .screen.active{display:block; animation:fadeIn .35s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .back-link{
+    display:inline-block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:18px;
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .back-link:hover{ text-decoration:underline; }
+
+  h1,h2,h3{
+    text-align:center;
+    line-height:1.3;
+    margin:0 0 22px;
+  }
+  .title-lg{ font-size:26px; font-weight:800; }
+  .title-md{ font-size:22px; font-weight:800; }
+  p{ line-height:1.5; }
+  .center{ text-align:center; }
+
+  .hl-green{ color:var(--green); font-weight:800; }
+  .hl-red{ color:var(--red); font-weight:800; }
+  .hl-green-u{ color:var(--green); font-weight:800; text-decoration:underline; }
+
+  .badge{
+    display:inline-block;
+    background:var(--green);
+    color:#fff;
+    font-weight:800;
+    font-size:13px;
+    letter-spacing:.5px;
+    padding:6px 16px;
+    border-radius:6px;
+    margin:0 auto 14px;
+  }
+  .badge-wrap{ text-align:center; }
+
+  .ph{
+    border:2px dashed #c7c7c7;
+    background:#f7f7f7;
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#9a9a9a;
+    font-size:14px;
+    font-weight:600;
+    text-align:center;
+    margin:0 auto 18px;
+    padding:14px;
+  }
+  .ph-icon{ font-size:28px; margin-bottom:6px; }
+  .ph-tall{ height:340px; }
+  .ph-square{ height:300px; }
+  .ph-wide{ height:220px; }
+  .ph-avatar{
+    width:44px; height:44px; border-radius:50%;
+    border:2px dashed #c7c7c7; background:#f7f7f7;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; color:#9a9a9a; flex:none;
+  }
+
+  .btn{
+    display:block;
+    width:100%;
+    max-width:480px;
+    margin:18px auto 0;
+    padding:18px 22px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    text-align:center;
+    color:#fff;
+    font-family:inherit;
+  }
+  .btn-green{ background:var(--green); animation:pulseGreen 1.8s infinite; }
+  .btn-red{ background:var(--red); animation:pulseRed 1.8s infinite; }
+  .btn:active{ transform:translateY(1px); }
+  @keyframes pulseGreen{
+    0%{ box-shadow:0 0 0 0 rgba(60,140,80,.55); }
+    70%{ box-shadow:0 0 0 16px rgba(60,140,80,0); }
+    100%{ box-shadow:0 0 0 0 rgba(60,140,80,0); }
+  }
+  @keyframes pulseRed{
+    0%{ box-shadow:0 0 0 0 rgba(226,87,76,.55); }
+    70%{ box-shadow:0 0 0 16px rgba(226,87,76,0); }
+    100%{ box-shadow:0 0 0 0 rgba(226,87,76,0); }
+  }
+
+  .checkbox-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    border:1.5px solid #e2e2e2;
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .checkbox-row:hover{ border-color:var(--green); }
+  .checkbox-row.selected{ border-color:var(--green); background:var(--green-bg); }
+  .checkbox-box{
+    width:20px; height:20px; flex:none;
+    border:2px solid #c7c7c7; border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; color:#fff;
+  }
+  .checkbox-row.selected .checkbox-box{ background:var(--green); border-color:var(--green); }
+
+  .pain-box{
+    background:var(--red-bg);
+    border:1px solid var(--red-border);
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    font-weight:700;
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .desire-box{
+    background:var(--green-bg);
+    border:1px solid var(--green-border);
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    font-weight:700;
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .mid-banner{
+    background:var(--green);
+    color:#fff;
+    text-align:center;
+    font-weight:800;
+    padding:8px;
+    border-radius:6px;
+    margin:18px 0 16px;
+    font-size:14px;
+  }
+
+  .link-list{ text-align:center; margin:18px 0; }
+  .link-list div{
+    text-decoration:underline;
+    font-weight:800;
+    margin-bottom:10px;
+  }
+
+  .price-card{ text-align:center; margin:26px 0; }
+  .price-old{
+    display:inline-block;
+    background:var(--red);
+    color:#fff;
+    text-decoration:line-through;
+    font-weight:800;
+    padding:5px 14px;
+    border-radius:4px;
+    margin-bottom:10px;
+  }
+  .price-new{
+    color:var(--green);
+    font-size:54px;
+    font-weight:900;
+    line-height:1;
+  }
+  .price-new small{ font-size:26px; font-weight:800; }
+  .price-tag{ font-weight:800; font-size:14px; letter-spacing:.5px; margin-top:10px; color:var(--ink); }
+  .price-pix{
+    display:inline-block;
+    background:var(--green);
+    color:#fff;
+    font-weight:800;
+    padding:6px 14px;
+    border-radius:4px;
+    margin-top:8px;
+  }
+  .cream-box{
+    background:var(--cream);
+    color:#5a4a2a;
+    text-align:center;
+    font-weight:700;
+    padding:12px;
+    border-radius:8px;
+    margin:14px 0;
+    font-size:14px;
+  }
+
+  .recap-tag{
+    display:inline-block;
+    background:var(--green-bg);
+    border:1.5px solid var(--green);
+    color:var(--green-dark);
+    font-weight:800;
+    font-size:13px;
+    padding:5px 14px;
+    border-radius:6px;
+    margin-bottom:10px;
+  }
+
+  .bonus-row{
+    background:var(--green-bg);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:700;
+  }
+  .bonus-row .old-price{
+    color:var(--red);
+    text-decoration:line-through;
+    font-weight:800;
+    flex:none;
+  }
+
+  .compare-row{ display:flex; gap:6px; margin-bottom:18px; }
+  .compare-col{ flex:1; }
+  .compare-tag{
+    font-size:12px; font-weight:800; color:#fff; text-align:center;
+    padding:6px; border-radius:4px; margin-top:-8px; position:relative; z-index:2;
+  }
+  .compare-tag.red{ background:var(--red); }
+  .compare-tag.green{ background:var(--green); }
+
+  .chat-card{
+    border:1px solid #eee;
+    border-radius:14px;
+    box-shadow:0 3px 10px rgba(0,0,0,.06);
+    overflow:hidden;
+    margin:18px 0;
+  }
+  .chat-head{
+    display:flex; align-items:center; gap:12px;
+    padding:12px 16px; border-bottom:1px solid #eee;
+    background:#fafafa;
+  }
+  .chat-head .name{ font-weight:800; font-size:14px; }
+  .chat-head .sub{ font-size:12px; color:var(--muted); }
+  .chat-body{ padding:16px; font-size:14px; line-height:1.5; }
+  .chat-foot{ padding:0 16px 14px; font-size:13px; color:var(--muted); }
+
+  .carousel .comment-card{ display:none; }
+  .carousel .comment-card.active{ display:block; }
+  .comment-card{
+    background:#1c1c1c;
+    color:#fff;
+    border-radius:12px;
+    padding:14px 16px;
+    margin:16px 0;
+    font-size:14px;
+  }
+  .comment-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .comment-head .name{ font-weight:700; font-size:13px; }
+  .comment-head .time{ font-size:12px; color:#aaa; }
+  .comment-actions{ display:flex; gap:14px; margin-top:8px; font-size:12px; color:#aaa; }
+
+  .dots{ text-align:center; margin:14px 0; }
+  .dots span{
+    display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:#ccc; margin:0 3px;
+  }
+  .dots span.active{ background:var(--green); }
+
+  .guarantee-box{
+    background:#ece4d3;
+    border-radius:16px;
+    padding:26px 24px;
+    margin:20px 0;
+  }
+  .guarantee-box .g-title{ font-size:20px; font-weight:800; color:#5a4a2a; }
+  .guarantee-box .g-sub{ font-weight:800; color:#5a4a2a; margin-top:6px; }
+  .guarantee-box .g-note{ font-size:13px; color:#7a6a4a; margin-top:10px; }
+</style>
+
+<!-- UTMify -->
+<script
+  src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+  data-utmify-prevent-subids
+  async
+  defer
+></script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1706444410682012');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1706444410682012&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== SCREEN 1 ===== -->
+  <div class="screen active" id="s1">
+    <h1 class="title-lg">ACCEDE AHORA AL <span class="hl-green-u">DEVOCIONAL HIJO LIBERTO</span></h1>
+    <p class="center" style="font-weight:700; font-size:17px;">ORA CON DIRECCIÓN POR 21 DÍAS<br>
+      <span class="hl-green">Y VE A TU HIJO TRANSFORMADO POR DIOS</span><br>
+      A TRAVÉS DE LA ORACIÓN Y EL AYUNO
+    </p>
+    <div class="mockup-real">
+      <img src="comparacion-hijo.jpg" alt="Comparación antes y después" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;">
+    </div>
+    <button class="btn btn-green" onclick="go('s2')">CLIC PARA ACCEDER ✅</button>
+  </div>
+
+  <!-- ===== SCREEN 2 ===== -->
+  <div class="screen" id="s2">
+    <a class="back-link" onclick="go('s1')">‹ Volver</a>
+    <h2 class="title-md">¿Sabes que necesitas orar con fe por tu hijo, pero no sabes si lo estás haciendo bien?</h2>
+    <div class="mockup-real"><img loading="lazy" data-src="img-s2-angustia.jpg" src="" alt="Mujer angustiada" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;"></div>
+    <button class="btn btn-red" onclick="go('s3')">ESTO ME PONE TRISTE 😢</button>
+  </div>
+
+  <!-- ===== SCREEN 3 ===== -->
+  <div class="screen" id="s3">
+    <a class="back-link" onclick="go('s2')">‹ Volver</a>
+    <h2 class="title-md">¡La falta de claridad y dirección al orar es lo que impide que Dios actúe! Pero ahora vas a aprender a orar con <span class="hl-green">PROPÓSITO</span>!</h2>
+    <div class="mockup-real"><img loading="lazy" data-src="img-s3-orando-biblia.jpg" src="" alt="Mujer orando con la Biblia" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;"></div>
+    <button class="btn btn-red" onclick="go('s4')">QUIERO ORAR CON PROPÓSITO</button>
+  </div>
+
+  <!-- ===== SCREEN 4 (QUIZ) ===== -->
+  <div class="screen" id="s4">
+    <a class="back-link" onclick="go('s3')">‹ Volver</a>
+    <h2 class="title-md">¿Cuál de estos problemas afecta MÁS la vida de tu hijo/a?</h2>
+    <p class="center hl-green" style="font-weight:800; margin-top:-10px;">¡Tu lucha espiritual será PODEROSA y DIRIGIDA!</p>
+
+    <div class="checkbox-row" onclick="toggleRow(this)"><div class="checkbox-box">✓</div>Problemas sexuales</div>
+    <div class="checkbox-row" onclick="toggleRow(this)"><div class="checkbox-box">✓</div>Problemas emocionales (ansiedad, depresión, etc...)</div>
+    <div class="checkbox-row" onclick="toggleRow(this)"><div class="checkbox-box">✓</div>Vicios: alcohol, cigarro, drogas, juegos</div>
+    <div class="checkbox-row" onclick="toggleRow(this)"><div class="checkbox-box">✓</div>Malas amistades</div>
+    <div class="checkbox-row" onclick="toggleRow(this)"><div class="checkbox-box">✓</div>No toma a Dios en serio</div>
+    <div class="checkbox-row" onclick="toggleRow(this)"><div class="checkbox-box">✓</div>Está estancado en la vida financiera</div>
+    <div class="checkbox-row" onclick="toggleRow(this)"><div class="checkbox-box">✓</div>Sufre de enfermedades</div>
+
+    <button class="btn btn-green" onclick="go('s5')">DESCARGAR DEVOCIONAL</button>
+  </div>
+
+  <!-- ===== SCREEN 5 ===== -->
+  <div class="screen" id="s5">
+    <h2 class="title-md">Sigue los <span class="hl-green">3 pasos</span> del Devocional Hijo Liberto y ve a tu hijo <span class="hl-green">TRANSFORMADO</span> por Dios<br>a través de <span class="hl-green">la Oración y el Ayuno</span>!</h2>
+    <div class="mockup-real"><img loading="lazy" data-src="img-s5-tablet-diagnostico.jpg" src="" alt="Tablet con Biblia y hojas de diagnostico" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;"></div>
+    <p class="center">Solo <span class="hl-green">ORANDO CON DIRECCIÓN</span> vas a <span class="hl-red">ALCANZAR EL PROPÓSITO</span>.</p>
+    <button class="btn btn-green" onclick="go('s6')">¿CUÁLES SON LOS 3 PASOS?</button>
+  </div>
+
+  <!-- ===== SCREEN 6 (PASO 1) ===== -->
+  <div class="screen" id="s6">
+    <a class="back-link" onclick="go('s5')">‹ Volver</a>
+    <div class="badge-wrap"><span class="badge">PASO 1</span></div>
+    <h2 class="title-md">Identifica lo que está alejando a tu hijo de Dios con el<br><span class="hl-red">Diagnóstico de las Flechas Malignas.</span></h2>
+    <div class="mockup-real"><img loading="lazy" data-src="img-s6-flechas.jpg" src="" alt="Madre e hijo, flechas de diagnostico espiritual" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;"></div>
+    <p class="center">Dios te va a <b>REVELAR</b> contra <span class="hl-green">QUÉ LUCHAR</span>!</p>
+    <button class="btn btn-green" onclick="go('s7')">QUIERO HACER EL DIAGNÓSTICO ✅</button>
+  </div>
+
+  <!-- ===== SCREEN 7 (PASO 2) ===== -->
+  <div class="screen" id="s7">
+    <a class="back-link" onclick="go('s6')">‹ Volver</a>
+    <div class="badge-wrap"><span class="badge">PASO 2</span></div>
+    <h2 class="title-md">Haz las <span class="hl-green">Oraciones Guiadas de Liberación</span> para romper las <span class="hl-red">Flechas Malignas</span><br>que están <span class="hl-red">ATACANDO</span> a tu hijo.</h2>
+    <div class="mockup-real"><img loading="lazy" data-src="img-s7-orando-mesa.jpg" src="" alt="Mujer orando en la mesa" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;"></div>
+    <button class="btn btn-green" onclick="go('s8')">QUIERO EMPEZAR ✅</button>
+  </div>
+
+  <!-- ===== SCREEN 8 (PASO 3) ===== -->
+  <div class="screen" id="s8">
+    <a class="back-link" onclick="go('s7')">‹ Volver</a>
+    <div class="badge-wrap"><span class="badge">PASO 3</span></div>
+    <h2 class="title-md">Inicia el <b>Ayuno y Devocional Hijo Liberto por 21 días</b><br>y ve a Dios <span class="hl-green" style="text-decoration:underline;">TRANSFORMAR</span> a tu hijo.</h2>
+    <div class="mockup-real"><img loading="lazy" data-src="img-s8-sonriendo-tablet.jpg" src="" alt="Mujer sonriendo con Biblia y tablet" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;"></div>
+    <div class="pain-box" style="background:#eef0fb;border-color:#cfd4f5;color:#1c1c1c;">Vas a entender por qué tus oraciones no eran respondidas.</div>
+    <button class="btn btn-green" onclick="go('s9')">QUIERO EMPEZAR ✅</button>
+  </div>
+
+  <!-- ===== SCREEN 9 (BONUS 1) ===== -->
+  <div class="screen" id="s9">
+    <a class="back-link" onclick="go('s8')">‹ Volver</a>
+    <div class="badge-wrap"><span class="badge">TAMBIÉN VAS A RECIBIR</span></div>
+    <h2 class="title-md"><span style="text-decoration:none;">Campaña de la Protección Divina</span> — Una guía con oraciones poderosas que <span class="hl-red">protegen a tu hijo</span> ⬇️</h2>
+    <div class="mockup-real"><img loading="lazy" data-src="img-s9-proteccion-divina.jpg" src="" alt="Tablet con Biblia y cafe" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;"></div>
+    <div class="link-list">
+      <div>PROTECCIÓN FÍSICA</div>
+      <div>PROTECCIÓN EMOCIONAL</div>
+      <div>PROTECCIÓN ESPIRITUAL</div>
+    </div>
+    <button class="btn btn-green" onclick="go('s10')">QUIERO SALVAR A MI HIJO ✅</button>
+  </div>
+
+  <!-- ===== SCREEN 10 (BONUS 2) ===== -->
+  <div class="screen" id="s10">
+    <a class="back-link" onclick="go('s9')">‹ Volver</a>
+    <div class="badge-wrap"><span class="badge">TAMBIÉN VAS A RECIBIR</span></div>
+    <h2 class="title-md">Mapa de las Amistades — Descubre las <span class="hl-green">amistades</span> que han alejado a tu hijo de Dios ⬇️</h2>
+    <div class="mockup-real"><img loading="lazy" data-src="img-s10-amistades.jpg" src="" alt="Mapa de las amistades" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;"></div>
+    <p class="center">Dios sustituirá a esas personas 🙏</p>
+    <button class="btn btn-green" onclick="go('s11')">QUIERO SALVAR A MI HIJO ✅</button>
+  </div>
+
+  <!-- ===== SCREEN 11 (PARA LA MADRE QUE...) ===== -->
+  <div class="screen" id="s11">
+    <a class="back-link" onclick="go('s10')">‹ Volver</a>
+    <h2 class="title-md">El <span class="hl-green">Devocional del Hijo Liberto</span> es para la madre que ⬇️</h2>
+
+    <div class="pain-box">🚨 Está viendo <span class="hl-red">la fe de su hijo enfriarse</span> cada día.</div>
+    <div class="pain-box">🚨 Está cansada de fingir que todo está bien y que esto va a pasar.</div>
+    <div class="pain-box">🚨 Está frustrada por pensar que <span class="hl-red">falló como madre</span>.</div>
+    <div class="pain-box">🚨 Quiere guardar a su hijo de las manos del Enemigo.</div>
+
+    <div class="mid-banner">💌 Y PARA MADRES QUE... 💌</div>
+
+    <div class="desire-box">🙏 Rescatar a su hijo para los caminos de Dios.</div>
+    <div class="desire-box">🙏 Cumplir <span class="hl-green">su misión como madre</span>.</div>
+    <div class="desire-box">🙏 Tener la paz de contribuir con <span class="hl-green">la salvación de su hijo</span>.</div>
+
+    <button class="btn btn-green" onclick="go('s12')">QUIERO EMPEZAR ✅</button>
+  </div>
+
+  <!-- ===== SCREEN 12 = ETAPA FINAL ÚNICA (página de ventas completa, todo en una sola sesión / scroll continuo) ===== -->
+  <div class="screen" id="s12">
+    <a class="back-link" onclick="go('s11')">‹ Volver</a>
+
+    <h2 class="title-md">Ve a tu hijo <span class="hl-green">TRANSFORMADO POR DIOS</span> con el poder de la Oración y el Ayuno<br>a través del <span class="hl-green-u">Devocional Hijo Liberto</span> ⬇️</h2>
+
+    <div class="mockup-real">
+      <img loading="lazy" data-src="mockup-completo.png" src="" alt="Mockup Devocional Hijo Liberto" style="width:100%; max-width:480px; display:block; margin:0 auto 18px;">
+    </div>
+
+    <div class="price-card">
+      <div class="price-old">DE: $189,00</div>
+      <div class="price-tag">HOY POR SOLO</div>
+      <div class="price-new">$9,90 <small>USD</small></div>
+    </div>
+
+    <div class="cream-box">📲 RECIBE EL ACCESO INMEDIATO POR WHATSAPP/EMAIL</div>
+    <button class="btn btn-green" onclick="window.location.href='https://pay.hotmart.com/E106434355Q?checkoutMode=10'">QUIERO EMPEZAR AHORA</button>
+
+    <div class="center" style="margin-top:26px;"><span class="recap-tag">RECAPITULANDO</span></div>
+    <p class="center" style="font-weight:700;">Mira todo lo que vas a recibir en el <span class="hl-green">Devocional Hijo Liberto</span></p>
+
+    <!-- bloque: recap de bonos -->
+    <div class="bonus-row"><span>🔥</span><span class="old-price">$27</span><span>DIAGNÓSTICO DE LAS TENTACIONES MALIGNAS</span></div>
+    <div class="bonus-row"><span>🙏</span><span class="old-price">$27</span><span>ORACIONES DE LIBERACIÓN</span></div>
+    <div class="bonus-row"><span>📿</span><span class="old-price">$27</span><span>DEVOCIONAL DEL HIJO LIBERTO</span></div>
+    <div class="bonus-row"><span>📅</span><span class="old-price">$27</span><span>12 DÍAS DE CLAMOR POR LA CONVERSIÓN DE UN HIJO</span></div>
+
+    <div class="mid-banner">💌 Y MÁS TODOS ESTOS BONOS... 💌</div>
+
+    <div class="bonus-row"><span>💬</span><span class="old-price">$27</span><span>GUÍA: CONVERSACIONES QUE ACERCAN A DIOS</span></div>
+    <div class="bonus-row"><span>🛡️</span><span class="old-price">$27</span><span>CAMPAÑA DE LA PROTECCIÓN DIVINA</span></div>
+    <div class="bonus-row"><span>📖</span><span class="old-price">$27</span><span>COLECCIÓN DE CONTENIDOS QUE ACTIVAN LA FE</span></div>
+
+    <p class="center" style="margin-top:20px; font-weight:800;">
+      <span class="hl-red">¿Seguir viendo a tu hijo perderse?</span><br>
+      <span class="hl-green">¿O doblar la rodilla y orar por él?</span>
+    </p>
+
+    <!-- bloque: comparación -->
+    <div class="mockup-real">
+      <img loading="lazy" data-src="img-comparacion-final.jpg" src="" alt="Comparación: seguir sufriendo o orar por la salvación de tu hijo" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;">
+    </div>
+
+    <p>❌ ¿Prefieres <span class="hl-red">CONTINUAR SUFRIENDO</span> mientras lo ves perder la salvación?</p>
+    <p>✅ ¿O contribuir a su salvación usando la <span class="hl-green">AUTORIDAD DE MADRE</span> que Dios te dio, orando con dirección y propósito?</p>
+
+    <!-- bloque: mockup + precio (repetición #2, igual al original) -->
+    <div class="mockup-real">
+      <img loading="lazy" data-src="mockup-completo.png" src="" alt="Mockup Devocional Hijo Liberto" style="width:100%; max-width:480px; display:block; margin:0 auto 18px;">
+    </div>
+    <div class="price-card">
+      <div class="price-old">DE: $189,00</div>
+      <div class="price-tag">HOY POR SOLO</div>
+      <div class="price-new">$9,90 <small>USD</small></div>
+    </div>
+    <button class="btn btn-green" onclick="window.location.href='https://pay.hotmart.com/E106434355Q?checkoutMode=10'">QUIERO EMPEZAR AHORA</button>
+
+    <!-- bloque: testimonio chat -->
+    <p style="margin-top:26px;">💜 Ella está viviendo lo extraordinario con su familia a través del poder del <span class="hl-green">Ayuno y la Oración</span> ⬇️</p>
+
+    <div class="mockup-real">
+      <img loading="lazy" data-src="testimonio-1-chat.jpg" src="" alt="Testimonio comunidad de madres" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;">
+    </div>
+
+    <!-- bloque: comentario testimonio 1 -->
+    <p>🙏 Ella ya entendió el poder que existe en el <span class="hl-green">Ayuno y en la Oración</span> ⬇️</p>
+    <div class="mockup-real">
+      <img loading="lazy" data-src="testimonio-2-comentario.jpg" src="" alt="Comentario testimonio liliamadrianapereira" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;">
+    </div>
+
+    <!-- bloque: mockup + precio (repetición #3) -->
+    <div class="mockup-real">
+      <img loading="lazy" data-src="mockup-completo.png" src="" alt="Mockup Devocional Hijo Liberto" style="width:100%; max-width:480px; display:block; margin:0 auto 18px;">
+    </div>
+    <div class="price-card">
+      <div class="price-old">DE: $189,00</div>
+      <div class="price-tag">HOY POR SOLO</div>
+      <div class="price-new">$9,90 <small>USD</small></div>
+    </div>
+    <button class="btn btn-green" onclick="window.location.href='https://pay.hotmart.com/E106434355Q?checkoutMode=10'">QUIERO EMPEZAR AHORA</button>
+
+    <!-- bloque: carrusel de testimonios -->
+    <p style="margin-top:22px;">💜 Todas ellas están participando del grupo y <span class="hl-green" style="text-decoration:underline;">compartiendo testimonios</span></p>
+    <div class="carousel" id="testi-carousel">
+      <div class="comment-card active">
+        <div class="comment-head">
+          <img loading="lazy" data-src="avatar-testi-1.jpg" src="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;">
+          <div>
+            <span class="name">María Fernández</span>
+            <span class="time"> · 4 d · ❤️ del autor</span>
+          </div>
+        </div>
+        ¡Ya estoy participando, muy bueno!
+        <div class="comment-actions"><span>Responder</span><span>Ocultar</span><span>❤️ 1</span></div>
+      </div>
+      <div class="comment-card">
+        <div class="comment-head">
+          <img loading="lazy" data-src="avatar-testi-2.jpg" src="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;">
+          <div>
+            <span class="name">Claudia Ramírez</span>
+            <span class="time"> · 2 d</span>
+          </div>
+        </div>
+        Chicas, este devocional es muy bueno, con palabras y oraciones dirigidas para cada día y situación, sin contar que también tiene el grupo de WhatsApp que nos fortalece mucho, mostrándonos que no estamos solas y que más madres están luchando por sus hijos.
+        <div class="comment-actions"><span>Responder</span><span>Ocultar</span><span>❤️</span></div>
+      </div>
+      <div class="comment-card">
+        <div class="comment-head">
+          <img loading="lazy" data-src="avatar-testi-3.jpg" src="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;">
+          <div>
+            <span class="name">Daniela Torres</span>
+            <span class="time"> · 2 d</span>
+          </div>
+        </div>
+        Yo participo en este grupo, es confiable y muy edificante!
+        <div class="comment-actions"><span>Responder</span><span>Ocultar</span><span>❤️</span></div>
+      </div>
+    </div>
+    <div class="dots" id="testi-dots">
+      <span class="active" onclick="showTesti(0)"></span><span onclick="showTesti(1)"></span><span onclick="showTesti(2)"></span>
+    </div>
+
+    <!-- bloque: garantía -->
+    <div class="mockup-real">
+      <img loading="lazy" data-src="img-garantia.jpg" src="" alt="Super garantía de 30 días" style="width:100%; max-width:480px; display:block; margin:0 auto 18px; border-radius:14px;">
+    </div>
+
+    <!-- bloque: mockup + precio final -->
+    <div class="mockup-real">
+      <img loading="lazy" data-src="mockup-completo.png" src="" alt="Mockup Devocional Hijo Liberto" style="width:100%; max-width:480px; display:block; margin:0 auto 18px;">
+    </div>
+    <div class="price-card">
+      <div class="price-old">DE: $189,00</div>
+      <div class="price-tag">HOY POR SOLO</div>
+      <div class="price-new">$9,90 <small>USD</small></div>
+    </div>
+    <button class="btn btn-green" onclick="window.location.href='https://pay.hotmart.com/E106434355Q?checkoutMode=10'">QUIERO EMPEZAR AHORA</button>
+  </div>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  var target = document.getElementById(id);
+  target.classList.add('active');
+  loadLazyImages(target);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function loadLazyImages(container){
+  container.querySelectorAll('img[data-src]').forEach(function(img){
+    img.src = img.getAttribute('data-src');
+    img.removeAttribute('data-src');
+  });
+}
+function toggleRow(el){
+  el.classList.toggle('selected');
+}
+function showTesti(i){
+  var cards = document.querySelectorAll('#testi-carousel .comment-card');
+  var dots = document.querySelectorAll('#testi-dots span');
+  cards.forEach(function(c, idx){ c.classList.toggle('active', idx === i); });
+  dots.forEach(function(d, idx){ d.classList.toggle('active', idx === i); });
+  currentTesti = i;
+}
+var currentTesti = 0;
+setInterval(function(){
+  var next = (currentTesti + 1) % 3;
+  showTesti(next);
+}, 4000);
+function confirmStep(btn){
+  btn.textContent = '✅ Aquí se conecta el checkout';
+}
+</script>
+</body>
+</html>
